@@ -51,4 +51,30 @@ public sealed class KafkaVersions
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List Kafka Versions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListKafkaVersionsResponse"/> of <see cref="ListKafkaVersionsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of Apache Kafka versions.
+    /// </remarks>
+    public Task<ApiResult<ListKafkaVersionsResponse, ListKafkaVersionsError>> ListKafkaVersionsAsResult(ListKafkaVersionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/kafka-versions"),
+            [],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListKafkaVersionsResponse>(),
+            ListKafkaVersionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

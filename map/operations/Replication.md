@@ -11,6 +11,7 @@ Accessor: `client.Replication` · Source: `src/AmazonMsk/Api/Replication.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateReplicator(CreateReplicatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateReplicatorResponse`
+- **Result**: `Task<ApiResult<CreateReplicatorResponse, CreateReplicatorError>> CreateReplicatorAsResult(CreateReplicatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReplicatorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,6 +37,7 @@ Accessor: `client.Replication` · Source: `src/AmazonMsk/Api/Replication.cs` · 
   - required: `ReplicatorArn`
 - **Query params (wire ← C#)**: `currentVersion` ← `CurrentVersion`
 - **Returns**: `DeleteReplicatorResponse`
+- **Result**: `Task<ApiResult<DeleteReplicatorResponse, DeleteReplicatorError>> DeleteReplicatorAsResult(DeleteReplicatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteReplicatorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +60,7 @@ Accessor: `client.Replication` · Source: `src/AmazonMsk/Api/Replication.cs` · 
 - **Signature**: `DescribeReplicator(DescribeReplicatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ReplicatorArn`
 - **Returns**: `DescribeReplicatorResponse`
+- **Result**: `Task<ApiResult<DescribeReplicatorResponse, DescribeReplicatorError>> DescribeReplicatorAsResult(DescribeReplicatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicatorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +83,7 @@ Accessor: `client.Replication` · Source: `src/AmazonMsk/Api/Replication.cs` · 
 - **Signature**: `ListReplicators(ListReplicatorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `replicatorNameFilter` ← `ReplicatorNameFilter`
 - **Returns**: `ListReplicatorsResponse`
+- **Result**: `Task<ApiResult<ListReplicatorsResponse, ListReplicatorsError>> ListReplicatorsAsResult(ListReplicatorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReplicatorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

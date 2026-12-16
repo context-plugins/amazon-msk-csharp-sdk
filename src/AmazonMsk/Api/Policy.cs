@@ -56,6 +56,32 @@ public sealed class Policy
             cancellationToken);
 
     /// <summary>
+    /// Delete Cluster Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteClusterPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteClusterPolicyError>> DeleteClusterPolicyAsResult(DeleteClusterPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/clusters/{ClusterArn}/policy"),
+            [new TemplateParam("ClusterArn", request.ClusterArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteClusterPolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Cluster Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +109,32 @@ public sealed class Policy
             cancellationToken);
 
     /// <summary>
+    /// Get Cluster Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetClusterPolicyResponse"/> of <see cref="GetClusterPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Get the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request.
+    /// </remarks>
+    public Task<ApiResult<GetClusterPolicyResponse, GetClusterPolicyError>> GetClusterPolicyAsResult(GetClusterPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/clusters/{ClusterArn}/policy"),
+            [new TemplateParam("ClusterArn", request.ClusterArn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetClusterPolicyResponse>(),
+            GetClusterPolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Put Cluster Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +149,32 @@ public sealed class Policy
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/clusters/{ClusterArn}/policy"),
+            [new TemplateParam("ClusterArn", request.ClusterArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PutClusterPolicyResponse>(),
+            PutClusterPolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Put Cluster Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PutClusterPolicyResponse"/> of <see cref="PutClusterPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Creates or updates the MSK cluster policy specified by the cluster Amazon Resource Name (ARN) in the request.
+    /// </remarks>
+    public Task<ApiResult<PutClusterPolicyResponse, PutClusterPolicyError>> PutClusterPolicyAsResult(PutClusterPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/clusters/{ClusterArn}/policy"),
             [new TemplateParam("ClusterArn", request.ClusterArn)],
             [],

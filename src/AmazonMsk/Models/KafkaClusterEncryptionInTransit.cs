@@ -8,8 +8,9 @@ public record KafkaClusterEncryptionInTransit
     /// <summary>
     /// The type of encryption in transit to the Apache Kafka cluster.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("EncryptionType")]
-    public string EncryptionType { get; } = "TLS";
+    public string EncryptionType { get; private init; } = "TLS";
 
     /// <summary>
     /// The root CA certificate.

@@ -11,8 +11,9 @@ public record PartitionSpec
     /// <summary>
     /// The partitioning strategy applied to records written to the table.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("PartitionStrategy")]
-    public string PartitionStrategy { get; } = "TIME_HOUR";
+    public string PartitionStrategy { get; private init; } = "TIME_HOUR";
 
     /// <summary>
     /// The source columns used by the partitioning strategy. For TIME_HOUR, must contain exactly one source column whose value is a timestamp.

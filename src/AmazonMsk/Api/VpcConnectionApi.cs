@@ -54,6 +54,32 @@ public sealed class VpcConnectionApi
             cancellationToken);
 
     /// <summary>
+    /// Create Vpc Connection
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateVpcConnectionResponse"/> of <see cref="CreateVpcConnectionError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new MSK VPC connection.
+    /// </remarks>
+    public Task<ApiResult<CreateVpcConnectionResponse, CreateVpcConnectionError>> CreateVpcConnectionAsResult(CreateVpcConnectionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/vpc-connection"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateVpcConnectionResponse>(),
+            CreateVpcConnectionError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Vpc Connection
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class VpcConnectionApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/vpc-connection/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteVpcConnectionResponse>(),
+            DeleteVpcConnectionError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Vpc Connection
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteVpcConnectionResponse"/> of <see cref="DeleteVpcConnectionError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a MSK VPC connection.
+    /// </remarks>
+    public Task<ApiResult<DeleteVpcConnectionResponse, DeleteVpcConnectionError>> DeleteVpcConnectionAsResult(DeleteVpcConnectionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/vpc-connection/{Arn}"),
             [new TemplateParam("Arn", request.Arn)],
             [],
@@ -108,6 +160,32 @@ public sealed class VpcConnectionApi
             cancellationToken);
 
     /// <summary>
+    /// Describe Vpc Connection
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeVpcConnectionResponse"/> of <see cref="DescribeVpcConnectionError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a description of this MSK VPC connection.
+    /// </remarks>
+    public Task<ApiResult<DescribeVpcConnectionResponse, DescribeVpcConnectionError>> DescribeVpcConnectionAsResult(DescribeVpcConnectionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/vpc-connection/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeVpcConnectionResponse>(),
+            DescribeVpcConnectionError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Vpc Connections
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class VpcConnectionApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/vpc-connections"),
+            [],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListVpcConnectionsResponse>(),
+            ListVpcConnections2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Vpc Connections
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListVpcConnectionsResponse"/> of <see cref="ListVpcConnections2Error"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of all the VPC connections in this Region.
+    /// </remarks>
+    public Task<ApiResult<ListVpcConnectionsResponse, ListVpcConnections2Error>> ListVpcConnections2AsResult(ListVpcConnections2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/vpc-connections"),
             [],
             [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],

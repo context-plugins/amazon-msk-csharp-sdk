@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,33 @@ catch (ApiException<CreateChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Channels.CreateChannelAsResult(new CreateChannelRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateChannelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +94,8 @@ catch (ApiException<CreateChannelError> ex)
 **OnSuccess**: <code>[CreateChannelResponse](src/AmazonMsk/Models/CreateChannelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateChannelError](src/AmazonMsk/Errors/CreateChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateChannelResponse, CreateChannelError&gt;&gt; CreateChannelAsResult(CreateChannelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +148,34 @@ catch (ApiException<DeleteChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Channels.DeleteChannelAsResult(new DeleteChannelRequest
+{
+    ChannelArn = "some example string",
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteChannelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +194,8 @@ catch (ApiException<DeleteChannelError> ex)
 **OnSuccess**: <code>[DeleteChannelResponse](src/AmazonMsk/Models/DeleteChannelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteChannelError](src/AmazonMsk/Errors/DeleteChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteChannelResponse, DeleteChannelError&gt;&gt; DeleteChannelAsResult(DeleteChannelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -189,6 +248,34 @@ catch (ApiException<DescribeChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Channels.DescribeChannelAsResult(new DescribeChannelRequest
+{
+    ChannelArn = "some example string",
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeChannelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -207,6 +294,8 @@ catch (ApiException<DescribeChannelError> ex)
 **OnSuccess**: <code>[DescribeChannelResponse](src/AmazonMsk/Models/DescribeChannelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeChannelError](src/AmazonMsk/Errors/DescribeChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeChannelResponse, DescribeChannelError&gt;&gt; DescribeChannelAsResult(DescribeChannelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -255,6 +344,30 @@ catch (ApiException<ListChannelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Channels.ListChannelsAsResult(new ListChannelsRequest { ClusterArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListChannelsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -273,6 +386,8 @@ catch (ApiException<ListChannelsError> ex)
 **OnSuccess**: <code>[ListChannelsResponse](src/AmazonMsk/Models/ListChannelsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListChannelsError](src/AmazonMsk/Errors/ListChannelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListChannelsResponse, ListChannelsError&gt;&gt; ListChannelsAsResult(ListChannelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -325,6 +440,34 @@ catch (ApiException<UpdateChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Channels.UpdateChannelAsResult(new UpdateChannelRequest
+{
+    ChannelArn = "some example string",
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateChannelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -343,6 +486,8 @@ catch (ApiException<UpdateChannelError> ex)
 **OnSuccess**: <code>[UpdateChannelResponse](src/AmazonMsk/Models/UpdateChannelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateChannelError](src/AmazonMsk/Errors/UpdateChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateChannelResponse, UpdateChannelError&gt;&gt; UpdateChannelAsResult(UpdateChannelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -398,6 +543,33 @@ catch (ApiException<BatchAssociateScramSecretError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.BatchAssociateScramSecretAsResult(new BatchAssociateScramSecretRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchAssociateScramSecretResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -416,6 +588,8 @@ catch (ApiException<BatchAssociateScramSecretError> ex)
 **OnSuccess**: <code>[BatchAssociateScramSecretResponse](src/AmazonMsk/Models/BatchAssociateScramSecretResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateScramSecretError](src/AmazonMsk/Errors/BatchAssociateScramSecretError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchAssociateScramSecretResponse, BatchAssociateScramSecretError&gt;&gt; BatchAssociateScramSecretAsResult(BatchAssociateScramSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -467,6 +641,33 @@ catch (ApiException<BatchDisassociateScramSecretError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.BatchDisassociateScramSecretAsResult(new BatchDisassociateScramSecretRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDisassociateScramSecretResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -485,6 +686,8 @@ catch (ApiException<BatchDisassociateScramSecretError> ex)
 **OnSuccess**: <code>[BatchDisassociateScramSecretResponse](src/AmazonMsk/Models/BatchDisassociateScramSecretResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateScramSecretError](src/AmazonMsk/Errors/BatchDisassociateScramSecretError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDisassociateScramSecretResponse, BatchDisassociateScramSecretError&gt;&gt; BatchDisassociateScramSecretAsResult(BatchDisassociateScramSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -533,6 +736,30 @@ catch (ApiException<CreateClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.CreateClusterAsResult(new CreateClusterRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -551,6 +778,8 @@ catch (ApiException<CreateClusterError> ex)
 **OnSuccess**: <code>[CreateClusterResponse](src/AmazonMsk/Models/CreateClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateClusterError](src/AmazonMsk/Errors/CreateClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateClusterResponse, CreateClusterError&gt;&gt; CreateClusterAsResult(CreateClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -599,6 +828,30 @@ catch (ApiException<CreateClusterV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.CreateClusterV2AsResult(new CreateClusterV2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateClusterV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -617,6 +870,8 @@ catch (ApiException<CreateClusterV2Error> ex)
 **OnSuccess**: <code>[CreateClusterV2Response](src/AmazonMsk/Models/CreateClusterV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateClusterV2Error](src/AmazonMsk/Errors/CreateClusterV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateClusterV2Response, CreateClusterV2Error&gt;&gt; CreateClusterV2AsResult(CreateClusterV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -665,6 +920,33 @@ catch (ApiException<DeleteClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.DeleteClusterAsResult(new DeleteClusterRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -683,6 +965,8 @@ catch (ApiException<DeleteClusterError> ex)
 **OnSuccess**: <code>[DeleteClusterResponse](src/AmazonMsk/Models/DeleteClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteClusterError](src/AmazonMsk/Errors/DeleteClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteClusterResponse, DeleteClusterError&gt;&gt; DeleteClusterAsResult(DeleteClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -734,6 +1018,33 @@ catch (ApiException<DescribeClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.DescribeClusterAsResult(new DescribeClusterRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -752,6 +1063,8 @@ catch (ApiException<DescribeClusterError> ex)
 **OnSuccess**: <code>[DescribeClusterResponse](src/AmazonMsk/Models/DescribeClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeClusterError](src/AmazonMsk/Errors/DescribeClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeClusterResponse, DescribeClusterError&gt;&gt; DescribeClusterAsResult(DescribeClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -803,6 +1116,33 @@ catch (ApiException<DescribeClusterV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.DescribeClusterV2AsResult(new DescribeClusterV2Request
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeClusterV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -821,6 +1161,8 @@ catch (ApiException<DescribeClusterV2Error> ex)
 **OnSuccess**: <code>[DescribeClusterV2Response](src/AmazonMsk/Models/DescribeClusterV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeClusterV2Error](src/AmazonMsk/Errors/DescribeClusterV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeClusterV2Response, DescribeClusterV2Error&gt;&gt; DescribeClusterV2AsResult(DescribeClusterV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -872,6 +1214,33 @@ catch (ApiException<GetBootstrapBrokersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.GetBootstrapBrokersAsResult(new GetBootstrapBrokersRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetBootstrapBrokersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -890,6 +1259,8 @@ catch (ApiException<GetBootstrapBrokersError> ex)
 **OnSuccess**: <code>[GetBootstrapBrokersResponse](src/AmazonMsk/Models/GetBootstrapBrokersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[GetBootstrapBrokersError](src/AmazonMsk/Errors/GetBootstrapBrokersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetBootstrapBrokersResponse, GetBootstrapBrokersError&gt;&gt; GetBootstrapBrokersAsResult(GetBootstrapBrokersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -941,6 +1312,33 @@ catch (ApiException<ListClusterOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ListClusterOperationsAsResult(new ListClusterOperationsRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClusterOperationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -959,6 +1357,8 @@ catch (ApiException<ListClusterOperationsError> ex)
 **OnSuccess**: <code>[ListClusterOperationsResponse](src/AmazonMsk/Models/ListClusterOperationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListClusterOperationsError](src/AmazonMsk/Errors/ListClusterOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClusterOperationsResponse, ListClusterOperationsError&gt;&gt; ListClusterOperationsAsResult(ListClusterOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1007,6 +1407,30 @@ catch (ApiException<ListClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ListClustersAsResult(new ListClustersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClustersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1025,6 +1449,8 @@ catch (ApiException<ListClustersError> ex)
 **OnSuccess**: <code>[ListClustersResponse](src/AmazonMsk/Models/ListClustersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListClustersError](src/AmazonMsk/Errors/ListClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClustersResponse, ListClustersError&gt;&gt; ListClustersAsResult(ListClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1073,6 +1499,30 @@ catch (ApiException<ListClustersV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ListClustersV2AsResult(new ListClustersV2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClustersV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1091,6 +1541,8 @@ catch (ApiException<ListClustersV2Error> ex)
 **OnSuccess**: <code>[ListClustersV2Response](src/AmazonMsk/Models/ListClustersV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListClustersV2Error](src/AmazonMsk/Errors/ListClustersV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClustersV2Response, ListClustersV2Error&gt;&gt; ListClustersV2AsResult(ListClustersV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1139,6 +1591,30 @@ catch (ApiException<ListNodesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ListNodesAsResult(new ListNodesRequest { ClusterArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNodesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1157,6 +1633,8 @@ catch (ApiException<ListNodesError> ex)
 **OnSuccess**: <code>[ListNodesResponse](src/AmazonMsk/Models/ListNodesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListNodesError](src/AmazonMsk/Errors/ListNodesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNodesResponse, ListNodesError&gt;&gt; ListNodesAsResult(ListNodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1208,6 +1686,33 @@ catch (ApiException<ListScramSecretsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ListScramSecretsAsResult(new ListScramSecretsRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListScramSecretsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1226,6 +1731,8 @@ catch (ApiException<ListScramSecretsError> ex)
 **OnSuccess**: <code>[ListScramSecretsResponse](src/AmazonMsk/Models/ListScramSecretsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListScramSecretsError](src/AmazonMsk/Errors/ListScramSecretsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListScramSecretsResponse, ListScramSecretsError&gt;&gt; ListScramSecretsAsResult(ListScramSecretsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1274,6 +1781,30 @@ catch (ApiException<RebootBrokerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.RebootBrokerAsResult(new RebootBrokerRequest { ClusterArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RebootBrokerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1292,6 +1823,8 @@ catch (ApiException<RebootBrokerError> ex)
 **OnSuccess**: <code>[RebootBrokerResponse](src/AmazonMsk/Models/RebootBrokerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[RebootBrokerError](src/AmazonMsk/Errors/RebootBrokerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RebootBrokerResponse, RebootBrokerError&gt;&gt; RebootBrokerAsResult(RebootBrokerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1343,6 +1876,33 @@ catch (ApiException<UpdateBrokerCountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateBrokerCountAsResult(new UpdateBrokerCountRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBrokerCountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1361,6 +1921,8 @@ catch (ApiException<UpdateBrokerCountError> ex)
 **OnSuccess**: <code>[UpdateBrokerCountResponse](src/AmazonMsk/Models/UpdateBrokerCountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateBrokerCountError](src/AmazonMsk/Errors/UpdateBrokerCountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBrokerCountResponse, UpdateBrokerCountError&gt;&gt; UpdateBrokerCountAsResult(UpdateBrokerCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1412,6 +1974,33 @@ catch (ApiException<UpdateBrokerStorageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateBrokerStorageAsResult(new UpdateBrokerStorageRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBrokerStorageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1430,6 +2019,8 @@ catch (ApiException<UpdateBrokerStorageError> ex)
 **OnSuccess**: <code>[UpdateBrokerStorageResponse](src/AmazonMsk/Models/UpdateBrokerStorageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateBrokerStorageError](src/AmazonMsk/Errors/UpdateBrokerStorageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBrokerStorageResponse, UpdateBrokerStorageError&gt;&gt; UpdateBrokerStorageAsResult(UpdateBrokerStorageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1481,6 +2072,33 @@ catch (ApiException<UpdateBrokerTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateBrokerTypeAsResult(new UpdateBrokerTypeRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBrokerTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1499,6 +2117,8 @@ catch (ApiException<UpdateBrokerTypeError> ex)
 **OnSuccess**: <code>[UpdateBrokerTypeResponse](src/AmazonMsk/Models/UpdateBrokerTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateBrokerTypeError](src/AmazonMsk/Errors/UpdateBrokerTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBrokerTypeResponse, UpdateBrokerTypeError&gt;&gt; UpdateBrokerTypeAsResult(UpdateBrokerTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1550,6 +2170,33 @@ catch (ApiException<UpdateClusterConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateClusterConfigurationAsResult(new UpdateClusterConfigurationRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateClusterConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1568,6 +2215,8 @@ catch (ApiException<UpdateClusterConfigurationError> ex)
 **OnSuccess**: <code>[UpdateClusterConfigurationResponse](src/AmazonMsk/Models/UpdateClusterConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateClusterConfigurationError](src/AmazonMsk/Errors/UpdateClusterConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateClusterConfigurationResponse, UpdateClusterConfigurationError&gt;&gt; UpdateClusterConfigurationAsResult(UpdateClusterConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1619,6 +2268,33 @@ catch (ApiException<UpdateClusterKafkaVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateClusterKafkaVersionAsResult(new UpdateClusterKafkaVersionRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateClusterKafkaVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1637,6 +2313,8 @@ catch (ApiException<UpdateClusterKafkaVersionError> ex)
 **OnSuccess**: <code>[UpdateClusterKafkaVersionResponse](src/AmazonMsk/Models/UpdateClusterKafkaVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateClusterKafkaVersionError](src/AmazonMsk/Errors/UpdateClusterKafkaVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateClusterKafkaVersionResponse, UpdateClusterKafkaVersionError&gt;&gt; UpdateClusterKafkaVersionAsResult(UpdateClusterKafkaVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1688,6 +2366,33 @@ catch (ApiException<UpdateConnectivityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateConnectivityAsResult(new UpdateConnectivityRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateConnectivityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1706,6 +2411,8 @@ catch (ApiException<UpdateConnectivityError> ex)
 **OnSuccess**: <code>[UpdateConnectivityResponse](src/AmazonMsk/Models/UpdateConnectivityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectivityError](src/AmazonMsk/Errors/UpdateConnectivityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateConnectivityResponse, UpdateConnectivityError&gt;&gt; UpdateConnectivityAsResult(UpdateConnectivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1757,6 +2464,33 @@ catch (ApiException<UpdateMonitoringError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateMonitoringAsResult(new UpdateMonitoringRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateMonitoringResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1775,6 +2509,8 @@ catch (ApiException<UpdateMonitoringError> ex)
 **OnSuccess**: <code>[UpdateMonitoringResponse](src/AmazonMsk/Models/UpdateMonitoringResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateMonitoringError](src/AmazonMsk/Errors/UpdateMonitoringError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateMonitoringResponse, UpdateMonitoringError&gt;&gt; UpdateMonitoringAsResult(UpdateMonitoringRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1826,6 +2562,33 @@ catch (ApiException<UpdateSecurityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateSecurityAsResult(new UpdateSecurityRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateSecurityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1844,6 +2607,8 @@ catch (ApiException<UpdateSecurityError> ex)
 **OnSuccess**: <code>[UpdateSecurityResponse](src/AmazonMsk/Models/UpdateSecurityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateSecurityError](src/AmazonMsk/Errors/UpdateSecurityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateSecurityResponse, UpdateSecurityError&gt;&gt; UpdateSecurityAsResult(UpdateSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1892,6 +2657,33 @@ catch (ApiException<UpdateStorageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateStorageAsResult(new UpdateStorageRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateStorageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1910,6 +2702,8 @@ catch (ApiException<UpdateStorageError> ex)
 **OnSuccess**: <code>[UpdateStorageResponse](src/AmazonMsk/Models/UpdateStorageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateStorageError](src/AmazonMsk/Errors/UpdateStorageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateStorageResponse, UpdateStorageError&gt;&gt; UpdateStorageAsResult(UpdateStorageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1963,6 +2757,31 @@ catch (ApiException<GetCompatibleKafkaVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CompatibleKafkaVersions.GetCompatibleKafkaVersionsAsResult(
+    new GetCompatibleKafkaVersionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCompatibleKafkaVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1981,6 +2800,8 @@ catch (ApiException<GetCompatibleKafkaVersionsError> ex)
 **OnSuccess**: <code>[GetCompatibleKafkaVersionsResponse](src/AmazonMsk/Models/GetCompatibleKafkaVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[GetCompatibleKafkaVersionsError](src/AmazonMsk/Errors/GetCompatibleKafkaVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCompatibleKafkaVersionsResponse, GetCompatibleKafkaVersionsError&gt;&gt; GetCompatibleKafkaVersionsAsResult(GetCompatibleKafkaVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2033,6 +2854,30 @@ catch (ApiException<CreateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Configurations.CreateConfigurationAsResult(new CreateConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2051,6 +2896,8 @@ catch (ApiException<CreateConfigurationError> ex)
 **OnSuccess**: <code>[CreateConfigurationResponse](src/AmazonMsk/Models/CreateConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateConfigurationError](src/AmazonMsk/Errors/CreateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateConfigurationResponse, CreateConfigurationError&gt;&gt; CreateConfigurationAsResult(CreateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2102,6 +2949,33 @@ catch (ApiException<DeleteConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Configurations.DeleteConfigurationAsResult(new DeleteConfigurationRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2120,6 +2994,8 @@ catch (ApiException<DeleteConfigurationError> ex)
 **OnSuccess**: <code>[DeleteConfigurationResponse](src/AmazonMsk/Models/DeleteConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteConfigurationError](src/AmazonMsk/Errors/DeleteConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteConfigurationResponse, DeleteConfigurationError&gt;&gt; DeleteConfigurationAsResult(DeleteConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2171,6 +3047,33 @@ catch (ApiException<DescribeConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Configurations.DescribeConfigurationAsResult(new DescribeConfigurationRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2189,6 +3092,8 @@ catch (ApiException<DescribeConfigurationError> ex)
 **OnSuccess**: <code>[DescribeConfigurationResponse](src/AmazonMsk/Models/DescribeConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeConfigurationError](src/AmazonMsk/Errors/DescribeConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeConfigurationResponse, DescribeConfigurationError&gt;&gt; DescribeConfigurationAsResult(DescribeConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2241,6 +3146,34 @@ catch (ApiException<DescribeConfigurationRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Configurations.DescribeConfigurationRevisionAsResult(new DescribeConfigurationRevisionRequest
+{
+    Arn = "some example string",
+    Revision = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeConfigurationRevisionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2259,6 +3192,8 @@ catch (ApiException<DescribeConfigurationRevisionError> ex)
 **OnSuccess**: <code>[DescribeConfigurationRevisionResponse](src/AmazonMsk/Models/DescribeConfigurationRevisionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeConfigurationRevisionError](src/AmazonMsk/Errors/DescribeConfigurationRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeConfigurationRevisionResponse, DescribeConfigurationRevisionError&gt;&gt; DescribeConfigurationRevisionAsResult(DescribeConfigurationRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2310,6 +3245,33 @@ catch (ApiException<ListConfigurationRevisionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Configurations.ListConfigurationRevisionsAsResult(new ListConfigurationRevisionsRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConfigurationRevisionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2328,6 +3290,8 @@ catch (ApiException<ListConfigurationRevisionsError> ex)
 **OnSuccess**: <code>[ListConfigurationRevisionsResponse](src/AmazonMsk/Models/ListConfigurationRevisionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListConfigurationRevisionsError](src/AmazonMsk/Errors/ListConfigurationRevisionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConfigurationRevisionsResponse, ListConfigurationRevisionsError&gt;&gt; ListConfigurationRevisionsAsResult(ListConfigurationRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2376,6 +3340,30 @@ catch (ApiException<ListConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Configurations.ListConfigurationsAsResult(new ListConfigurationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2394,6 +3382,8 @@ catch (ApiException<ListConfigurationsError> ex)
 **OnSuccess**: <code>[ListConfigurationsResponse](src/AmazonMsk/Models/ListConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListConfigurationsError](src/AmazonMsk/Errors/ListConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConfigurationsResponse, ListConfigurationsError&gt;&gt; ListConfigurationsAsResult(ListConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2445,6 +3435,33 @@ catch (ApiException<UpdateClusterConfiguration2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Configurations.UpdateClusterConfiguration2AsResult(new UpdateClusterConfiguration2Request
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateClusterConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2463,6 +3480,8 @@ catch (ApiException<UpdateClusterConfiguration2Error> ex)
 **OnSuccess**: <code>[UpdateClusterConfigurationResponse](src/AmazonMsk/Models/UpdateClusterConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateClusterConfiguration2Error](src/AmazonMsk/Errors/UpdateClusterConfiguration2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateClusterConfigurationResponse, UpdateClusterConfiguration2Error&gt;&gt; UpdateClusterConfiguration2AsResult(UpdateClusterConfiguration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2514,6 +3533,33 @@ catch (ApiException<UpdateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Configurations.UpdateConfigurationAsResult(new UpdateConfigurationRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2532,6 +3578,8 @@ catch (ApiException<UpdateConfigurationError> ex)
 **OnSuccess**: <code>[UpdateConfigurationResponse](src/AmazonMsk/Models/UpdateConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateConfigurationError](src/AmazonMsk/Errors/UpdateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateConfigurationResponse, UpdateConfigurationError&gt;&gt; UpdateConfigurationAsResult(UpdateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2584,6 +3632,30 @@ catch (ApiException<CreateConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.CreateConnectorAsResult(new CreateConnectorRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2602,6 +3674,8 @@ catch (ApiException<CreateConnectorError> ex)
 **OnSuccess**: <code>[CreateConnectorResponse](src/AmazonMsk/Models/CreateConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateConnectorError](src/AmazonMsk/Errors/CreateConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateConnectorResponse, CreateConnectorError&gt;&gt; CreateConnectorAsResult(CreateConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2653,6 +3727,33 @@ catch (ApiException<DeleteConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.DeleteConnectorAsResult(new DeleteConnectorRequest
+{
+    ConnectorArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2671,6 +3772,8 @@ catch (ApiException<DeleteConnectorError> ex)
 **OnSuccess**: <code>[DeleteConnectorResponse](src/AmazonMsk/Models/DeleteConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectorError](src/AmazonMsk/Errors/DeleteConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteConnectorResponse, DeleteConnectorError&gt;&gt; DeleteConnectorAsResult(DeleteConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2722,6 +3825,33 @@ catch (ApiException<DescribeConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.DescribeConnectorAsResult(new DescribeConnectorRequest
+{
+    ConnectorArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2740,6 +3870,8 @@ catch (ApiException<DescribeConnectorError> ex)
 **OnSuccess**: <code>[DescribeConnectorResponse](src/AmazonMsk/Models/DescribeConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectorError](src/AmazonMsk/Errors/DescribeConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeConnectorResponse, DescribeConnectorError&gt;&gt; DescribeConnectorAsResult(DescribeConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2788,6 +3920,30 @@ catch (ApiException<ListConnectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.ListConnectorsAsResult(new ListConnectorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2806,6 +3962,8 @@ catch (ApiException<ListConnectorsError> ex)
 **OnSuccess**: <code>[ListConnectorsResponse](src/AmazonMsk/Models/ListConnectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListConnectorsError](src/AmazonMsk/Errors/ListConnectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectorsResponse, ListConnectorsError&gt;&gt; ListConnectorsAsResult(ListConnectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2858,6 +4016,34 @@ catch (ApiException<UpdateConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.UpdateConnectorAsResult(new UpdateConnectorRequest
+{
+    ConnectorArn = "some example string",
+    CurrentVersion = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2876,6 +4062,8 @@ catch (ApiException<UpdateConnectorError> ex)
 **OnSuccess**: <code>[UpdateConnectorResponse](src/AmazonMsk/Models/UpdateConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectorError](src/AmazonMsk/Errors/UpdateConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateConnectorResponse, UpdateConnectorError&gt;&gt; UpdateConnectorAsResult(UpdateConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2928,6 +4116,30 @@ catch (ApiException<CreateCustomPluginError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomPlugins.CreateCustomPluginAsResult(new CreateCustomPluginRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCustomPluginResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2946,6 +4158,8 @@ catch (ApiException<CreateCustomPluginError> ex)
 **OnSuccess**: <code>[CreateCustomPluginResponse](src/AmazonMsk/Models/CreateCustomPluginResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateCustomPluginError](src/AmazonMsk/Errors/CreateCustomPluginError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCustomPluginResponse, CreateCustomPluginError&gt;&gt; CreateCustomPluginAsResult(CreateCustomPluginRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2997,6 +4211,33 @@ catch (ApiException<DeleteCustomPluginError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomPlugins.DeleteCustomPluginAsResult(new DeleteCustomPluginRequest
+{
+    CustomPluginArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteCustomPluginResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3015,6 +4256,8 @@ catch (ApiException<DeleteCustomPluginError> ex)
 **OnSuccess**: <code>[DeleteCustomPluginResponse](src/AmazonMsk/Models/DeleteCustomPluginResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteCustomPluginError](src/AmazonMsk/Errors/DeleteCustomPluginError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteCustomPluginResponse, DeleteCustomPluginError&gt;&gt; DeleteCustomPluginAsResult(DeleteCustomPluginRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3066,6 +4309,33 @@ catch (ApiException<DescribeCustomPluginError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomPlugins.DescribeCustomPluginAsResult(new DescribeCustomPluginRequest
+{
+    CustomPluginArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeCustomPluginResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3084,6 +4354,8 @@ catch (ApiException<DescribeCustomPluginError> ex)
 **OnSuccess**: <code>[DescribeCustomPluginResponse](src/AmazonMsk/Models/DescribeCustomPluginResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeCustomPluginError](src/AmazonMsk/Errors/DescribeCustomPluginError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeCustomPluginResponse, DescribeCustomPluginError&gt;&gt; DescribeCustomPluginAsResult(DescribeCustomPluginRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3132,6 +4404,30 @@ catch (ApiException<ListCustomPluginsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomPlugins.ListCustomPluginsAsResult(new ListCustomPluginsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCustomPluginsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3150,6 +4446,8 @@ catch (ApiException<ListCustomPluginsError> ex)
 **OnSuccess**: <code>[ListCustomPluginsResponse](src/AmazonMsk/Models/ListCustomPluginsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListCustomPluginsError](src/AmazonMsk/Errors/ListCustomPluginsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCustomPluginsResponse, ListCustomPluginsError&gt;&gt; ListCustomPluginsAsResult(ListCustomPluginsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3202,6 +4500,30 @@ catch (ApiException<ListKafkaVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.KafkaVersions.ListKafkaVersionsAsResult(new ListKafkaVersionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListKafkaVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3220,6 +4542,8 @@ catch (ApiException<ListKafkaVersionsError> ex)
 **OnSuccess**: <code>[ListKafkaVersionsResponse](src/AmazonMsk/Models/ListKafkaVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListKafkaVersionsError](src/AmazonMsk/Errors/ListKafkaVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListKafkaVersionsResponse, ListKafkaVersionsError&gt;&gt; ListKafkaVersionsAsResult(ListKafkaVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3275,6 +4599,33 @@ catch (ApiException<DescribeClusterOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeClusterOperationAsResult(new DescribeClusterOperationRequest
+{
+    ClusterOperationArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeClusterOperationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3293,6 +4644,8 @@ catch (ApiException<DescribeClusterOperationError> ex)
 **OnSuccess**: <code>[DescribeClusterOperationResponse](src/AmazonMsk/Models/DescribeClusterOperationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeClusterOperationError](src/AmazonMsk/Errors/DescribeClusterOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeClusterOperationResponse, DescribeClusterOperationError&gt;&gt; DescribeClusterOperationAsResult(DescribeClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3344,6 +4697,33 @@ catch (ApiException<DescribeClusterOperationV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeClusterOperationV2AsResult(new DescribeClusterOperationV2Request
+{
+    ClusterOperationArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeClusterOperationV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3362,6 +4742,8 @@ catch (ApiException<DescribeClusterOperationV2Error> ex)
 **OnSuccess**: <code>[DescribeClusterOperationV2Response](src/AmazonMsk/Models/DescribeClusterOperationV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeClusterOperationV2Error](src/AmazonMsk/Errors/DescribeClusterOperationV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeClusterOperationV2Response, DescribeClusterOperationV2Error&gt;&gt; DescribeClusterOperationV2AsResult(DescribeClusterOperationV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3413,6 +4795,33 @@ catch (ApiException<DescribeConnectorOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeConnectorOperationAsResult(new DescribeConnectorOperationRequest
+{
+    ConnectorOperationArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeConnectorOperationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3431,6 +4840,8 @@ catch (ApiException<DescribeConnectorOperationError> ex)
 **OnSuccess**: <code>[DescribeConnectorOperationResponse](src/AmazonMsk/Models/DescribeConnectorOperationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectorOperationError](src/AmazonMsk/Errors/DescribeConnectorOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeConnectorOperationResponse, DescribeConnectorOperationError&gt;&gt; DescribeConnectorOperationAsResult(DescribeConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3483,6 +4894,34 @@ catch (ApiException<DescribeTopicPartitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeTopicPartitionsAsResult(new DescribeTopicPartitionsRequest
+{
+    ClusterArn = "some example string",
+    TopicName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeTopicPartitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3501,6 +4940,8 @@ catch (ApiException<DescribeTopicPartitionsError> ex)
 **OnSuccess**: <code>[DescribeTopicPartitionsResponse](src/AmazonMsk/Models/DescribeTopicPartitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeTopicPartitionsError](src/AmazonMsk/Errors/DescribeTopicPartitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeTopicPartitionsResponse, DescribeTopicPartitionsError&gt;&gt; DescribeTopicPartitionsAsResult(DescribeTopicPartitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3552,6 +4993,33 @@ catch (ApiException<ListClientVpcConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListClientVpcConnectionsAsResult(new ListClientVpcConnectionsRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClientVpcConnectionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3570,6 +5038,8 @@ catch (ApiException<ListClientVpcConnectionsError> ex)
 **OnSuccess**: <code>[ListClientVpcConnectionsResponse](src/AmazonMsk/Models/ListClientVpcConnectionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListClientVpcConnectionsError](src/AmazonMsk/Errors/ListClientVpcConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClientVpcConnectionsResponse, ListClientVpcConnectionsError&gt;&gt; ListClientVpcConnectionsAsResult(ListClientVpcConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3621,6 +5091,33 @@ catch (ApiException<ListClusterOperations2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListClusterOperations2AsResult(new ListClusterOperations2Request
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClusterOperationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3639,6 +5136,8 @@ catch (ApiException<ListClusterOperations2Error> ex)
 **OnSuccess**: <code>[ListClusterOperationsResponse](src/AmazonMsk/Models/ListClusterOperationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListClusterOperations2Error](src/AmazonMsk/Errors/ListClusterOperations2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClusterOperationsResponse, ListClusterOperations2Error&gt;&gt; ListClusterOperations2AsResult(ListClusterOperations2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3690,6 +5189,33 @@ catch (ApiException<ListClusterOperationsV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListClusterOperationsV2AsResult(new ListClusterOperationsV2Request
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClusterOperationsV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3708,6 +5234,8 @@ catch (ApiException<ListClusterOperationsV2Error> ex)
 **OnSuccess**: <code>[ListClusterOperationsV2Response](src/AmazonMsk/Models/ListClusterOperationsV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListClusterOperationsV2Error](src/AmazonMsk/Errors/ListClusterOperationsV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClusterOperationsV2Response, ListClusterOperationsV2Error&gt;&gt; ListClusterOperationsV2AsResult(ListClusterOperationsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3759,6 +5287,33 @@ catch (ApiException<ListConnectorOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListConnectorOperationsAsResult(new ListConnectorOperationsRequest
+{
+    ConnectorArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectorOperationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3777,6 +5332,8 @@ catch (ApiException<ListConnectorOperationsError> ex)
 **OnSuccess**: <code>[ListConnectorOperationsResponse](src/AmazonMsk/Models/ListConnectorOperationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListConnectorOperationsError](src/AmazonMsk/Errors/ListConnectorOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectorOperationsResponse, ListConnectorOperationsError&gt;&gt; ListConnectorOperationsAsResult(ListConnectorOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3825,6 +5382,30 @@ catch (ApiException<ListVpcConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListVpcConnectionsAsResult(new ListVpcConnectionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListVpcConnectionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3843,6 +5424,8 @@ catch (ApiException<ListVpcConnectionsError> ex)
 **OnSuccess**: <code>[ListVpcConnectionsResponse](src/AmazonMsk/Models/ListVpcConnectionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListVpcConnectionsError](src/AmazonMsk/Errors/ListVpcConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListVpcConnectionsResponse, ListVpcConnectionsError&gt;&gt; ListVpcConnectionsAsResult(ListVpcConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3894,6 +5477,33 @@ catch (ApiException<PauseConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PauseConnectorAsResult(new PauseConnectorRequest
+{
+    ConnectorArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PauseConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3912,6 +5522,8 @@ catch (ApiException<PauseConnectorError> ex)
 **OnSuccess**: <code>[PauseConnectorResponse](src/AmazonMsk/Models/PauseConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[PauseConnectorError](src/AmazonMsk/Errors/PauseConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PauseConnectorResponse, PauseConnectorError&gt;&gt; PauseConnectorAsResult(PauseConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3963,6 +5575,33 @@ catch (ApiException<RejectClientVpcConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RejectClientVpcConnectionAsResult(new RejectClientVpcConnectionRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3981,6 +5620,8 @@ catch (ApiException<RejectClientVpcConnectionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[RejectClientVpcConnectionError](src/AmazonMsk/Errors/RejectClientVpcConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, RejectClientVpcConnectionError&gt;&gt; RejectClientVpcConnectionAsResult(RejectClientVpcConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4032,6 +5673,33 @@ catch (ApiException<RestartConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RestartConnectorAsResult(new RestartConnectorRequest
+{
+    ConnectorArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RestartConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4050,6 +5718,8 @@ catch (ApiException<RestartConnectorError> ex)
 **OnSuccess**: <code>[RestartConnectorResponse](src/AmazonMsk/Models/RestartConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[RestartConnectorError](src/AmazonMsk/Errors/RestartConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RestartConnectorResponse, RestartConnectorError&gt;&gt; RestartConnectorAsResult(RestartConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4101,6 +5771,33 @@ catch (ApiException<ResumeConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ResumeConnectorAsResult(new ResumeConnectorRequest
+{
+    ConnectorArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResumeConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4119,6 +5816,8 @@ catch (ApiException<ResumeConnectorError> ex)
 **OnSuccess**: <code>[ResumeConnectorResponse](src/AmazonMsk/Models/ResumeConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ResumeConnectorError](src/AmazonMsk/Errors/ResumeConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResumeConnectorResponse, ResumeConnectorError&gt;&gt; ResumeConnectorAsResult(ResumeConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4170,6 +5869,33 @@ catch (ApiException<UpdateRebalancingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRebalancingAsResult(new UpdateRebalancingRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRebalancingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4188,6 +5914,8 @@ catch (ApiException<UpdateRebalancingError> ex)
 **OnSuccess**: <code>[UpdateRebalancingResponse](src/AmazonMsk/Models/UpdateRebalancingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateRebalancingError](src/AmazonMsk/Errors/UpdateRebalancingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRebalancingResponse, UpdateRebalancingError&gt;&gt; UpdateRebalancingAsResult(UpdateRebalancingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4239,6 +5967,33 @@ catch (ApiException<UpdateReplicationInfoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateReplicationInfoAsResult(new UpdateReplicationInfoRequest
+{
+    ReplicatorArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateReplicationInfoResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4257,6 +6012,8 @@ catch (ApiException<UpdateReplicationInfoError> ex)
 **OnSuccess**: <code>[UpdateReplicationInfoResponse](src/AmazonMsk/Models/UpdateReplicationInfoResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateReplicationInfoError](src/AmazonMsk/Errors/UpdateReplicationInfoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateReplicationInfoResponse, UpdateReplicationInfoError&gt;&gt; UpdateReplicationInfoAsResult(UpdateReplicationInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4312,6 +6069,33 @@ catch (ApiException<DeleteClusterPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.DeleteClusterPolicyAsResult(new DeleteClusterPolicyRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4330,6 +6114,8 @@ catch (ApiException<DeleteClusterPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteClusterPolicyError](src/AmazonMsk/Errors/DeleteClusterPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteClusterPolicyError&gt;&gt; DeleteClusterPolicyAsResult(DeleteClusterPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4381,6 +6167,33 @@ catch (ApiException<GetClusterPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.GetClusterPolicyAsResult(new GetClusterPolicyRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetClusterPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4399,6 +6212,8 @@ catch (ApiException<GetClusterPolicyError> ex)
 **OnSuccess**: <code>[GetClusterPolicyResponse](src/AmazonMsk/Models/GetClusterPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[GetClusterPolicyError](src/AmazonMsk/Errors/GetClusterPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetClusterPolicyResponse, GetClusterPolicyError&gt;&gt; GetClusterPolicyAsResult(GetClusterPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4450,6 +6265,33 @@ catch (ApiException<PutClusterPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.PutClusterPolicyAsResult(new PutClusterPolicyRequest
+{
+    ClusterArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutClusterPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4468,6 +6310,8 @@ catch (ApiException<PutClusterPolicyError> ex)
 **OnSuccess**: <code>[PutClusterPolicyResponse](src/AmazonMsk/Models/PutClusterPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[PutClusterPolicyError](src/AmazonMsk/Errors/PutClusterPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutClusterPolicyResponse, PutClusterPolicyError&gt;&gt; PutClusterPolicyAsResult(PutClusterPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4520,6 +6364,30 @@ catch (ApiException<CreateReplicatorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.CreateReplicatorAsResult(new CreateReplicatorRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateReplicatorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4538,6 +6406,8 @@ catch (ApiException<CreateReplicatorError> ex)
 **OnSuccess**: <code>[CreateReplicatorResponse](src/AmazonMsk/Models/CreateReplicatorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateReplicatorError](src/AmazonMsk/Errors/CreateReplicatorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateReplicatorResponse, CreateReplicatorError&gt;&gt; CreateReplicatorAsResult(CreateReplicatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4589,6 +6459,33 @@ catch (ApiException<DeleteReplicatorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.DeleteReplicatorAsResult(new DeleteReplicatorRequest
+{
+    ReplicatorArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteReplicatorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4607,6 +6504,8 @@ catch (ApiException<DeleteReplicatorError> ex)
 **OnSuccess**: <code>[DeleteReplicatorResponse](src/AmazonMsk/Models/DeleteReplicatorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicatorError](src/AmazonMsk/Errors/DeleteReplicatorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteReplicatorResponse, DeleteReplicatorError&gt;&gt; DeleteReplicatorAsResult(DeleteReplicatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4658,6 +6557,33 @@ catch (ApiException<DescribeReplicatorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.DescribeReplicatorAsResult(new DescribeReplicatorRequest
+{
+    ReplicatorArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeReplicatorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4676,6 +6602,8 @@ catch (ApiException<DescribeReplicatorError> ex)
 **OnSuccess**: <code>[DescribeReplicatorResponse](src/AmazonMsk/Models/DescribeReplicatorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicatorError](src/AmazonMsk/Errors/DescribeReplicatorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeReplicatorResponse, DescribeReplicatorError&gt;&gt; DescribeReplicatorAsResult(DescribeReplicatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4724,6 +6652,30 @@ catch (ApiException<ListReplicatorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.ListReplicatorsAsResult(new ListReplicatorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReplicatorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4742,6 +6694,8 @@ catch (ApiException<ListReplicatorsError> ex)
 **OnSuccess**: <code>[ListReplicatorsResponse](src/AmazonMsk/Models/ListReplicatorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListReplicatorsError](src/AmazonMsk/Errors/ListReplicatorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReplicatorsResponse, ListReplicatorsError&gt;&gt; ListReplicatorsAsResult(ListReplicatorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4797,6 +6751,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4815,6 +6796,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonMsk/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonMsk/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4866,6 +6849,33 @@ catch (ApiException<ListTagsForResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResource1AsResult(new ListTagsForResource1Request
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type KafkaconnectListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4884,6 +6894,8 @@ catch (ApiException<ListTagsForResource1Error> ex)
 **OnSuccess**: <code>[KafkaconnectListTagsForResourceResponse](src/AmazonMsk/Models/KafkaconnectListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResource1Error](src/AmazonMsk/Errors/ListTagsForResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;KafkaconnectListTagsForResourceResponse, ListTagsForResource1Error&gt;&gt; ListTagsForResource1AsResult(ListTagsForResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4932,6 +6944,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4950,6 +6986,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonMsk/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4998,6 +7036,30 @@ catch (ApiException<TagResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResource1AsResult(new TagResource1Request { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5016,6 +7078,8 @@ catch (ApiException<TagResource1Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[TagResource1Error](src/AmazonMsk/Errors/TagResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResource1Error&gt;&gt; TagResource1AsResult(TagResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5068,6 +7132,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5086,6 +7178,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonMsk/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5138,6 +7232,34 @@ catch (ApiException<UntagResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResource1AsResult(new UntagResource1Request
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5156,6 +7278,8 @@ catch (ApiException<UntagResource1Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UntagResource1Error](src/AmazonMsk/Errors/UntagResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResource1Error&gt;&gt; UntagResource1AsResult(UntagResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5208,6 +7332,30 @@ catch (ApiException<CreateTopicError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Topics.CreateTopicAsResult(new CreateTopicRequest { ClusterArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateTopicResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5226,6 +7374,8 @@ catch (ApiException<CreateTopicError> ex)
 **OnSuccess**: <code>[CreateTopicResponse](src/AmazonMsk/Models/CreateTopicResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateTopicError](src/AmazonMsk/Errors/CreateTopicError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateTopicResponse, CreateTopicError&gt;&gt; CreateTopicAsResult(CreateTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5278,6 +7428,34 @@ catch (ApiException<DeleteTopicError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Topics.DeleteTopicAsResult(new DeleteTopicRequest
+{
+    ClusterArn = "some example string",
+    TopicName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteTopicResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5296,6 +7474,8 @@ catch (ApiException<DeleteTopicError> ex)
 **OnSuccess**: <code>[DeleteTopicResponse](src/AmazonMsk/Models/DeleteTopicResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteTopicError](src/AmazonMsk/Errors/DeleteTopicError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteTopicResponse, DeleteTopicError&gt;&gt; DeleteTopicAsResult(DeleteTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5348,6 +7528,34 @@ catch (ApiException<DescribeTopicError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Topics.DescribeTopicAsResult(new DescribeTopicRequest
+{
+    ClusterArn = "some example string",
+    TopicName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeTopicResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5366,6 +7574,8 @@ catch (ApiException<DescribeTopicError> ex)
 **OnSuccess**: <code>[DescribeTopicResponse](src/AmazonMsk/Models/DescribeTopicResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeTopicError](src/AmazonMsk/Errors/DescribeTopicError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeTopicResponse, DescribeTopicError&gt;&gt; DescribeTopicAsResult(DescribeTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5414,6 +7624,30 @@ catch (ApiException<ListTopicsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Topics.ListTopicsAsResult(new ListTopicsRequest { ClusterArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTopicsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5432,6 +7666,8 @@ catch (ApiException<ListTopicsError> ex)
 **OnSuccess**: <code>[ListTopicsResponse](src/AmazonMsk/Models/ListTopicsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListTopicsError](src/AmazonMsk/Errors/ListTopicsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTopicsResponse, ListTopicsError&gt;&gt; ListTopicsAsResult(ListTopicsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5484,6 +7720,34 @@ catch (ApiException<UpdateTopicError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Topics.UpdateTopicAsResult(new UpdateTopicRequest
+{
+    ClusterArn = "some example string",
+    TopicName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateTopicResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5502,6 +7766,8 @@ catch (ApiException<UpdateTopicError> ex)
 **OnSuccess**: <code>[UpdateTopicResponse](src/AmazonMsk/Models/UpdateTopicResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[UpdateTopicError](src/AmazonMsk/Errors/UpdateTopicError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateTopicResponse, UpdateTopicError&gt;&gt; UpdateTopicAsResult(UpdateTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5554,6 +7820,30 @@ catch (ApiException<CreateVpcConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VpcConnectionApi.CreateVpcConnectionAsResult(new CreateVpcConnectionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateVpcConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5572,6 +7862,8 @@ catch (ApiException<CreateVpcConnectionError> ex)
 **OnSuccess**: <code>[CreateVpcConnectionResponse](src/AmazonMsk/Models/CreateVpcConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateVpcConnectionError](src/AmazonMsk/Errors/CreateVpcConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateVpcConnectionResponse, CreateVpcConnectionError&gt;&gt; CreateVpcConnectionAsResult(CreateVpcConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5623,6 +7915,33 @@ catch (ApiException<DeleteVpcConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VpcConnectionApi.DeleteVpcConnectionAsResult(new DeleteVpcConnectionRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteVpcConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5641,6 +7960,8 @@ catch (ApiException<DeleteVpcConnectionError> ex)
 **OnSuccess**: <code>[DeleteVpcConnectionResponse](src/AmazonMsk/Models/DeleteVpcConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteVpcConnectionError](src/AmazonMsk/Errors/DeleteVpcConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteVpcConnectionResponse, DeleteVpcConnectionError&gt;&gt; DeleteVpcConnectionAsResult(DeleteVpcConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5692,6 +8013,33 @@ catch (ApiException<DescribeVpcConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VpcConnectionApi.DescribeVpcConnectionAsResult(new DescribeVpcConnectionRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeVpcConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5710,6 +8058,8 @@ catch (ApiException<DescribeVpcConnectionError> ex)
 **OnSuccess**: <code>[DescribeVpcConnectionResponse](src/AmazonMsk/Models/DescribeVpcConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeVpcConnectionError](src/AmazonMsk/Errors/DescribeVpcConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeVpcConnectionResponse, DescribeVpcConnectionError&gt;&gt; DescribeVpcConnectionAsResult(DescribeVpcConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5758,6 +8108,30 @@ catch (ApiException<ListVpcConnections2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VpcConnectionApi.ListVpcConnections2AsResult(new ListVpcConnections2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListVpcConnectionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5776,6 +8150,8 @@ catch (ApiException<ListVpcConnections2Error> ex)
 **OnSuccess**: <code>[ListVpcConnectionsResponse](src/AmazonMsk/Models/ListVpcConnectionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListVpcConnections2Error](src/AmazonMsk/Errors/ListVpcConnections2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListVpcConnectionsResponse, ListVpcConnections2Error&gt;&gt; ListVpcConnections2AsResult(ListVpcConnections2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5828,6 +8204,31 @@ catch (ApiException<CreateWorkerConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkerConfigurations.CreateWorkerConfigurationAsResult(
+    new CreateWorkerConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateWorkerConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5846,6 +8247,8 @@ catch (ApiException<CreateWorkerConfigurationError> ex)
 **OnSuccess**: <code>[CreateWorkerConfigurationResponse](src/AmazonMsk/Models/CreateWorkerConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[CreateWorkerConfigurationError](src/AmazonMsk/Errors/CreateWorkerConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateWorkerConfigurationResponse, CreateWorkerConfigurationError&gt;&gt; CreateWorkerConfigurationAsResult(CreateWorkerConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5897,6 +8300,33 @@ catch (ApiException<DeleteWorkerConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkerConfigurations.DeleteWorkerConfigurationAsResult(new DeleteWorkerConfigurationRequest
+{
+    WorkerConfigurationArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteWorkerConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5915,6 +8345,8 @@ catch (ApiException<DeleteWorkerConfigurationError> ex)
 **OnSuccess**: <code>[DeleteWorkerConfigurationResponse](src/AmazonMsk/Models/DeleteWorkerConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkerConfigurationError](src/AmazonMsk/Errors/DeleteWorkerConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteWorkerConfigurationResponse, DeleteWorkerConfigurationError&gt;&gt; DeleteWorkerConfigurationAsResult(DeleteWorkerConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5966,6 +8398,31 @@ catch (ApiException<DescribeWorkerConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkerConfigurations.DescribeWorkerConfigurationAsResult(
+    new DescribeWorkerConfigurationRequest { WorkerConfigurationArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeWorkerConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5984,6 +8441,8 @@ catch (ApiException<DescribeWorkerConfigurationError> ex)
 **OnSuccess**: <code>[DescribeWorkerConfigurationResponse](src/AmazonMsk/Models/DescribeWorkerConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[DescribeWorkerConfigurationError](src/AmazonMsk/Errors/DescribeWorkerConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeWorkerConfigurationResponse, DescribeWorkerConfigurationError&gt;&gt; DescribeWorkerConfigurationAsResult(DescribeWorkerConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6032,6 +8491,30 @@ catch (ApiException<ListWorkerConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkerConfigurations.ListWorkerConfigurationsAsResult(new ListWorkerConfigurationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWorkerConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetKafkaconnectBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type KafkaconnectBadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6050,6 +8533,8 @@ catch (ApiException<ListWorkerConfigurationsError> ex)
 **OnSuccess**: <code>[ListWorkerConfigurationsResponse](src/AmazonMsk/Models/ListWorkerConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMsk/Core/Exceptions/ApiException.cs)&lt;[ListWorkerConfigurationsError](src/AmazonMsk/Errors/ListWorkerConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWorkerConfigurationsResponse, ListWorkerConfigurationsError&gt;&gt; ListWorkerConfigurationsAsResult(ListWorkerConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

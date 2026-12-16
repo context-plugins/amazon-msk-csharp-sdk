@@ -12,6 +12,7 @@ Accessor: `client.Topics` · Source: `src/AmazonMsk/Api/Topics.cs` · 5 operatio
 - **Signature**: `CreateTopic(CreateTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterArn`
 - **Returns**: `CreateTopicResponse`
+- **Result**: `Task<ApiResult<CreateTopicResponse, CreateTopicError>> CreateTopicAsResult(CreateTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTopicError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetUnknownTopicOrPartitionException([NotNullWhen(true)] out UnknownTopicOrPartitionException? value)` [404] · `TryGetClusterConnectivityException([NotNullWhen(true)] out ClusterConnectivityException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,6 +37,7 @@ Accessor: `client.Topics` · Source: `src/AmazonMsk/Api/Topics.cs` · 5 operatio
 - **Signature**: `DeleteTopic(DeleteTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterArn`, `TopicName`
 - **Returns**: `DeleteTopicResponse`
+- **Result**: `Task<ApiResult<DeleteTopicResponse, DeleteTopicError>> DeleteTopicAsResult(DeleteTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTopicError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetClusterConnectivityException([NotNullWhen(true)] out ClusterConnectivityException? value)` [409] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +58,7 @@ Accessor: `client.Topics` · Source: `src/AmazonMsk/Api/Topics.cs` · 5 operatio
 - **Signature**: `DescribeTopic(DescribeTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterArn`, `TopicName`
 - **Returns**: `DescribeTopicResponse`
+- **Result**: `Task<ApiResult<DescribeTopicResponse, DescribeTopicError>> DescribeTopicAsResult(DescribeTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTopicError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +80,7 @@ Accessor: `client.Topics` · Source: `src/AmazonMsk/Api/Topics.cs` · 5 operatio
   - required: `ClusterArn`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `topicNameFilter` ← `TopicNameFilter`
 - **Returns**: `ListTopicsResponse`
+- **Result**: `Task<ApiResult<ListTopicsResponse, ListTopicsError>> ListTopicsAsResult(ListTopicsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTopicsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +101,7 @@ Accessor: `client.Topics` · Source: `src/AmazonMsk/Api/Topics.cs` · 5 operatio
 - **Signature**: `UpdateTopic(UpdateTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterArn`, `TopicName`
 - **Returns**: `UpdateTopicResponse`
+- **Result**: `Task<ApiResult<UpdateTopicResponse, UpdateTopicError>> UpdateTopicAsResult(UpdateTopicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTopicError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetClusterConnectivityException([NotNullWhen(true)] out ClusterConnectivityException? value)` [409] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

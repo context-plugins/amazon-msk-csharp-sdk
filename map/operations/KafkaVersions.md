@@ -12,6 +12,7 @@ Accessor: `client.KafkaVersions` · Source: `src/AmazonMsk/Api/KafkaVersions.cs`
 - **Signature**: `ListKafkaVersions(ListKafkaVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListKafkaVersionsResponse`
+- **Result**: `Task<ApiResult<ListKafkaVersionsResponse, ListKafkaVersionsError>> ListKafkaVersionsAsResult(ListKafkaVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListKafkaVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

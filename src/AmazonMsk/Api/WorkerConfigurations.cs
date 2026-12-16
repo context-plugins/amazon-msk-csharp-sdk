@@ -54,6 +54,32 @@ public sealed class WorkerConfigurations
             cancellationToken);
 
     /// <summary>
+    /// Create Worker Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateWorkerConfigurationResponse"/> of <see cref="CreateWorkerConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a worker configuration using the specified properties.
+    /// </remarks>
+    public Task<ApiResult<CreateWorkerConfigurationResponse, CreateWorkerConfigurationError>> CreateWorkerConfigurationAsResult(CreateWorkerConfigurationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultManagedStreamingForKafkaConnectorsApi("/v1/worker-configurations"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateWorkerConfigurationResponse>(),
+            CreateWorkerConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Worker Configuration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class WorkerConfigurations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultManagedStreamingForKafkaConnectorsApi("/v1/worker-configurations/{workerConfigurationArn}"),
+            [new TemplateParam("workerConfigurationArn", request.WorkerConfigurationArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteWorkerConfigurationResponse>(),
+            DeleteWorkerConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Worker Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteWorkerConfigurationResponse"/> of <see cref="DeleteWorkerConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the specified worker configuration.
+    /// </remarks>
+    public Task<ApiResult<DeleteWorkerConfigurationResponse, DeleteWorkerConfigurationError>> DeleteWorkerConfigurationAsResult(DeleteWorkerConfigurationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultManagedStreamingForKafkaConnectorsApi("/v1/worker-configurations/{workerConfigurationArn}"),
             [new TemplateParam("workerConfigurationArn", request.WorkerConfigurationArn)],
             [],
@@ -108,6 +160,32 @@ public sealed class WorkerConfigurations
             cancellationToken);
 
     /// <summary>
+    /// Describe Worker Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeWorkerConfigurationResponse"/> of <see cref="DescribeWorkerConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about a worker configuration.
+    /// </remarks>
+    public Task<ApiResult<DescribeWorkerConfigurationResponse, DescribeWorkerConfigurationError>> DescribeWorkerConfigurationAsResult(DescribeWorkerConfigurationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultManagedStreamingForKafkaConnectorsApi("/v1/worker-configurations/{workerConfigurationArn}"),
+            [new TemplateParam("workerConfigurationArn", request.WorkerConfigurationArn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeWorkerConfigurationResponse>(),
+            DescribeWorkerConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Worker Configurations
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,36 @@ public sealed class WorkerConfigurations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultManagedStreamingForKafkaConnectorsApi("/v1/worker-configurations"),
+            [],
+            [
+                new Param("maxResults", request.MaxResults),
+                new Param("nextToken", request.NextToken),
+                new Param("namePrefix", request.NamePrefix),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListWorkerConfigurationsResponse>(),
+            ListWorkerConfigurationsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Worker Configurations
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListWorkerConfigurationsResponse"/> of <see cref="ListWorkerConfigurationsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of all of the worker configurations in this account and Region.
+    /// </remarks>
+    public Task<ApiResult<ListWorkerConfigurationsResponse, ListWorkerConfigurationsError>> ListWorkerConfigurationsAsResult(ListWorkerConfigurationsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultManagedStreamingForKafkaConnectorsApi("/v1/worker-configurations"),
             [],
             [

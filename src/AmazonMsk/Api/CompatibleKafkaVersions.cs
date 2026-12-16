@@ -51,4 +51,30 @@ public sealed class CompatibleKafkaVersions
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get Compatible Kafka Versions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetCompatibleKafkaVersionsResponse"/> of <see cref="GetCompatibleKafkaVersionsError"/> instance.</returns>
+    /// <remarks>
+    /// Gets the Apache Kafka versions to which you can update the MSK cluster.
+    /// </remarks>
+    public Task<ApiResult<GetCompatibleKafkaVersionsResponse, GetCompatibleKafkaVersionsError>> GetCompatibleKafkaVersionsAsResult(GetCompatibleKafkaVersionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/compatible-kafka-versions"),
+            [],
+            [new Param("clusterArn", request.ClusterArn)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetCompatibleKafkaVersionsResponse>(),
+            GetCompatibleKafkaVersionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }
